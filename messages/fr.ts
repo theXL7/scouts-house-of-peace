@@ -258,7 +258,7 @@ const fr = {
       "Ces chiffres reflètent des années d'effort partagé, une présence fidèle et des relations qui continuent à transformer la vie quotidienne par la paix, l'apprentissage et le service.",
     stats: [
       {
-        label: "années de scoutisme centré sur la paix et de présence communautaire",
+        label: "Racines scoutes",
       },
       {
         label: "jeunes et membres de la communauté rejoints ensemble",
@@ -270,8 +270,7 @@ const fr = {
         label: "pays reliés par le dialogue et l'échange",
       },
     ],
-    footnote:
-      "Chaque chiffre renvoie à des personnes, des lieux et des engagements communs qui continuent de grandir avec nous.",
+    footnote: "Racines scoutes depuis 2011 · Association indépendante depuis 2017",
     cta: "Voir les expériences derrière l'impact",
   },
   joinUs: {

@@ -8,6 +8,8 @@ import type { Messages } from "@/messages/en";
 type ImpactStat = {
   value: number;
   suffix: string;
+  // "year" figures (like 2011) are shown as-is; "number" figures count up.
+  format: string;
   label: string;
   tone: string;
 };
@@ -27,8 +29,16 @@ const statCards = [
   },
 ];
 
-function formatStatValue(value: number, locale: Locale) {
-  return new Intl.NumberFormat(locale).format(value);
+function formatStatValue(value: number, locale: Locale, format = "number") {
+  // Years must never get a thousands separator ("2,011").
+  return new Intl.NumberFormat(locale, {
+    useGrouping: format !== "year",
+  }).format(value);
+}
+
+// Years stay fixed; only counts animate from zero.
+function getAnimatedValue(stat: { value: number; format: string }, progress: number) {
+  return stat.format === "year" ? stat.value : Math.round(stat.value * progress);
 }
 
 export default function Impact({
@@ -100,7 +110,7 @@ export default function Impact({
       const easedProgress = 1 - Math.pow(1 - progress, 3);
 
       setCounts(
-        copy.stats.map((stat) => Math.round(stat.value * easedProgress))
+        copy.stats.map((stat) => getAnimatedValue(stat, easedProgress))
       );
 
       if (progress < 1) {
@@ -151,8 +161,8 @@ export default function Impact({
             >
               <p data-impact-value={`${stat.value}${stat.suffix}`} className="tabular-nums text-[2.7rem] font-semibold leading-none tracking-[-0.03em] text-[#123B6D] sm:text-[3.2rem]">
                 {/* Keep a stable accessible value while the visible copy animates. */}
-                <span className="sr-only">{formatStatValue(stat.value, locale)}{stat.suffix}</span>
-                <span aria-hidden="true">{formatStatValue(counts[index], locale)}
+                <span className="sr-only">{formatStatValue(stat.value, locale, stat.format)}{stat.suffix}</span>
+                <span aria-hidden="true">{formatStatValue(counts[index], locale, stat.format)}
                 <span
                   className={`text-[1.95rem] text-[#123B6D]/76 sm:text-[2.3rem] ${
                     isRtl ? "mr-1" : "ml-1"

@@ -273,28 +273,33 @@ const en = {
       "These numbers reflect years of shared effort, steady presence, and relationships that continue to shape everyday life through peace, learning, and service.",
     stats: [
       {
-        value: 16,
-        suffix: "+",
-        label: "years of peace-centered scouting and community presence",
+        // A year, not a count: shown as "2011" (no grouping, no count-up).
+        // Roots: scout group started in Taourirt in July 2011; independent association since 1 July 2017.
+        value: 2011,
+        suffix: "",
+        format: "year",
+        label: "Scouting roots",
       },
       {
         value: 1000,
         suffix: "+",
+        format: "number",
         label: "young people and community members reached together",
       },
       {
         value: 100,
         suffix: "+",
+        format: "number",
         label: "shared camps, activities, and moments of service",
       },
       {
         value: 7,
         suffix: "+",
+        format: "number",
         label: "countries connected through dialogue and exchange",
       },
     ],
-    footnote:
-      "Each figure points back to people, places, and shared commitments still growing with us.",
+    footnote: "Scouting roots since 2011 · Independent association since 2017",
     cta: "See the experiences behind the impact",
   },
   joinUs: {

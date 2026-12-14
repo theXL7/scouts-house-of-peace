@@ -139,7 +139,7 @@ for (const locale of locales) {
     assert.ok(doc.text.includes("Scouts Maison de La Paix"));
     assert.ok(doc.text.includes(normalize(copy.houseOfPeace.intro)));
     for (const stat of copy.impact.stats) {
-      assert.ok(doc.text.includes(normalize(new Intl.NumberFormat(locale).format(stat.value))), `${stat.value} is text, not only an attribute`);
+      assert.ok(doc.text.includes(normalize(new Intl.NumberFormat(locale, { useGrouping: stat.format !== "year" }).format(stat.value))), `${stat.value} is text, not only an attribute`);
       assert.ok(doc.text.includes(normalize(stat.label)));
       assert.ok(doc.tags.some((tag) => tag["data-impact-value"] === `${stat.value}${stat.suffix}`));
     }
