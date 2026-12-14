@@ -545,10 +545,36 @@ const en = {
       note:
         "Families and future scouts may use it to ask about the process, the file, first visits, or uniform details.",
       submitLabel: "Send Request",
+      // Shown after submit: the site cannot confirm delivery, only that the email app was asked to open.
       successMessage:
-        "Thank you for your interest. We will contact you to explain the next steps.",
+        "Your email app should now open with your request ready. Please press Send there to deliver it.",
       recipientEmail: "contact@scoutsmaisonpaix.org",
-      emailSubject: "Pre-registration request - Scouts Maison de La Paix",
+      // "{name}" is replaced with the full name typed in the form.
+      emailSubject: "Registration request – {name}",
+      emailGreeting: "Hello Scouts Maison de La Paix,",
+      emailIntro:
+        "I would like information about registering. Here are my details:",
+      emailSignoff: "Sent from the Join Us page of scoutsmaisonpaix.org",
+      // Interim privacy notice approved by the bureau (SITE_FIXES.md).
+      privacyTitle: "Privacy",
+      privacyNotice:
+        "The information you send is used only to answer your request and prepare a registration. It is received by the members of the National Bureau in charge of membership and finances (the president, the secretary general and deputy, the treasurer and deputy, and the coordinator of general affairs and relations), and is not shared with anyone else. You can ask us at any time to correct or delete it by writing to contact@scoutsmaisonpaix.org. For children, the request must come from a parent or legal guardian.",
+      consentLabel:
+        "I agree that the association may use this information to answer my request.",
+      validation: {
+        summary: "Please check the highlighted fields.",
+        required: "This field is required.",
+        email: "Please enter a valid email address, for example name@example.com.",
+        phone: "Please enter a valid phone number, for example 0612 345 678 or +212 612 345 678.",
+        consent: "Please tick this box so we can reply to your request.",
+      },
+      fallback: {
+        text: "If your email app doesn't open, send us the same information on WhatsApp.",
+        whatsappLabel: "Send on WhatsApp",
+        copyEmailLabel: "Copy email address",
+        copiedLabel: "Email address copied",
+        copyFailedLabel: "Could not copy. Please select the address above.",
+      },
       fields: {
         fullName: "Full name",
         guardianName: "Parent or guardian name (if applicable)",
