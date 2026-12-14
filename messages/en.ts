@@ -550,7 +550,7 @@ const en = {
       // Interim privacy notice approved by the bureau (SITE_FIXES.md).
       privacyTitle: "Privacy",
       privacyNotice:
-        "The information you send is used only to answer your request and prepare a registration. It is received by the members of the National Bureau in charge of membership and finances (the president, the secretary general and deputy, the treasurer and deputy, and the coordinator of general affairs and relations), and is not shared with anyone else. You can ask us at any time to correct or delete it by writing to contact@scoutsmaisonpaix.org. For children, the request must come from a parent or legal guardian.",
+        "The information you send is used only to answer your request and prepare a registration. It is received by the members of the National Bureau in charge of membership and finances (the president, the secretary general and deputy, the treasurer and deputy, and the Head of Public Relations), and is not shared with anyone else. You can ask us at any time to correct or delete it by writing to contact@scoutsmaisonpaix.org. For children, the request must come from a parent or legal guardian.",
       consentLabel:
         "I agree that the association may use this information to answer my request.",
       validation: {

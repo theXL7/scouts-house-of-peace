@@ -516,7 +516,7 @@ const fr = {
       // BROUILLON : à remplacer par le texte « Interim privacy notice » de SITE_FIXES.md.
       privacyTitle: "Confidentialité",
       privacyNotice:
-        "Les informations que vous nous envoyez servent uniquement à répondre à votre demande et à préparer une inscription. Elles sont reçues par les membres du Bureau national chargés des adhésions et des finances (le président, le secrétaire général et son adjoint, le trésorier et son adjoint, et le coordinateur des affaires générales et des relations), et ne sont communiquées à personne d'autre. Vous pouvez à tout moment demander leur rectification ou leur suppression en écrivant à contact@scoutsmaisonpaix.org. Pour un enfant, la demande doit être faite par un parent ou le tuteur légal.",
+        "Les informations que vous nous envoyez servent uniquement à répondre à votre demande et à préparer une inscription. Elles sont reçues par les membres du Bureau national chargés des adhésions et des finances (le président, le secrétaire général et son adjoint, le trésorier et son adjoint, et la Responsable des relations publiques), et ne sont communiquées à personne d'autre. Vous pouvez à tout moment demander leur rectification ou leur suppression en écrivant à contact@scoutsmaisonpaix.org. Pour un enfant, la demande doit être faite par un parent ou le tuteur légal.",
       consentLabel:
         "J'accepte que l'association utilise ces informations pour répondre à ma demande.",
       validation: {
