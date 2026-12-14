@@ -32,23 +32,16 @@ const ar = {
     secondaryCta: "اكتشف رسالتنا",
   },
   trustStrip: {
-    ariaLabel: "الاعتراف والثقة",
-    officialTextStart: "بدعم من مؤسسات عمومية ومدنية وتربوية",
-    officialTextEnd: "حضور يجمع بين الشباب والثقافة والحياة المحلية",
-    networkTextStart: "مرتبط بشبكات كشفية وسلام ومجتمع مدني",
-    networkTextEnd: "متجذر في الخدمة والحوار والانتماء",
+    ariaLabel: "العضوية والشركاء",
+    memberOfTitle: "عضو في",
+    workedWithTitle: "منظمات تعاونّا معها",
     logos: {
       ministryEducation: "وزارة التربية الوطنية",
-      regionalAcademyOriental: "الأكاديمية الجهوية للشرق",
+      regionalAcademyOriental: "الأكاديمية الجهوية للتربية والتكوين لجهة الشرق",
       communeTaourirt: "جماعة تاوريرت",
       ministryYouthSports: "وزارة الشباب والرياضة",
-      partnerOrganization: "منظمة شريكة",
       moroccanRedCrescent: "الهلال الأحمر المغربي",
       arabicCalligraphy: "الخط العربي",
-      nationalFederationMoroccanScouting:
-        "الفيدرالية الوطنية للكشفية المغربية",
-      worldOrganizationScoutMovement:
-        "المنظمة العالمية للحركة الكشفية",
       may16LivingTogetherPeace: "16 ماي / العيش معًا في سلام",
     },
   },

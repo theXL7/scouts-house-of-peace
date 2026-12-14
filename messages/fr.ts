@@ -31,26 +31,16 @@ const fr = {
     secondaryCta: "Découvrir notre mission",
   },
   trustStrip: {
-    ariaLabel: "Reconnaissance et confiance",
-    officialTextStart:
-      "Soutenu par des institutions publiques, civiques et éducatives",
-    officialTextEnd:
-      "Présent à la croisée de la jeunesse, de la culture et de la vie locale",
-    networkTextStart:
-      "Relié à des réseaux scouts, de paix et de société civile",
-    networkTextEnd: "Ancré dans le service, le dialogue et l'appartenance",
+    ariaLabel: "Adhésion et partenaires",
+    memberOfTitle: "Membre de",
+    workedWithTitle: "Organisations avec lesquelles nous avons travaillé",
     logos: {
-      ministryEducation: "Ministère de l'Éducation",
-      regionalAcademyOriental: "Académie régionale de l'Oriental",
+      ministryEducation: "Ministère de l'Éducation nationale",
+      regionalAcademyOriental: "AREF de l'Oriental",
       communeTaourirt: "Commune de Taourirt",
       ministryYouthSports: "Ministère de la Jeunesse et des Sports",
-      partnerOrganization: "Organisation partenaire",
       moroccanRedCrescent: "Croissant-Rouge marocain",
       arabicCalligraphy: "Calligraphie arabe",
-      nationalFederationMoroccanScouting:
-        "Fédération nationale du scoutisme marocain",
-      worldOrganizationScoutMovement:
-        "Organisation mondiale du mouvement scout",
       may16LivingTogetherPeace: "16 Mai / Vivre ensemble dans la paix",
     },
   },

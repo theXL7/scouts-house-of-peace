@@ -39,30 +39,22 @@ const en = {
     secondaryCta: "Discover Our Mission",
   },
   trustStrip: {
-    ariaLabel: "Recognition and trust",
-    officialTextStart: "Supported by public, civic, and educational institutions",
-    officialTextEnd: "Working across youth, culture, and local community life",
-    networkTextStart:
-      "Connected to scouting, peace, and civil-society networks",
-    networkTextEnd: "Rooted in service, dialogue, and belonging",
+    ariaLabel: "Membership and partners",
+    memberOfTitle: "Member of",
+    workedWithTitle: "Organisations we have worked with",
     logos: {
-      ministryEducation: "Ministry of Education",
-      regionalAcademyOriental: "Regional Academy of Oriental",
+      ministryEducation: "Ministry of National Education",
+      regionalAcademyOriental: "AREF Oriental",
       communeTaourirt: "Commune of Taourirt",
       ministryYouthSports: "Ministry of Youth and Sports",
       anef: "ANEF",
       anouarSalam: "Anouar Salam",
       fncv: "FNCV",
-      partnerOrganization: "Partner Organization",
       moroccanRedCrescent: "Moroccan Red Crescent",
       anaMawhoob: "Ana Mawhoob",
       arabicCalligraphy: "Arabic Calligraphy",
       // Filled by getMessages() from lib/organization.ts (one league name everywhere).
       moroccanScoutingLeague: "",
-      nationalFederationMoroccanScouting:
-        "National Federation of Moroccan Scouting",
-      worldOrganizationScoutMovement:
-        "World Organization of the Scout Movement",
       scoutsMusulmansFrance: "Scouts Musulmans de France",
       onsg: "ONSG",
       shm: "SHM",
