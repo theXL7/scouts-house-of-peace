@@ -19,39 +19,127 @@ type AboutCopy = {
     statutesDownload: string;
     statutesRequest: string;
     leadershipTitle: string;
-    leadershipNote: string;
-    pendingLabel: string;
   };
   future: Section;
   closing: string;
 };
 
-// ═════════════════════════════════════════════════════════════════════════
-// LEADERSHIP: update after the new bureau takes office.
-// Roles and their order follow article 26 of the statutes.
-// Add each member's name in `name` (and in `nameAr` if it is written
-// differently in Arabic). While a name is empty, the role shows
-// "To be announced".
-// ═════════════════════════════════════════════════════════════════════════
-export const leadershipRoles: {
-  role: Record<Locale, string>;
+// All locales share this member order and the supplied French/English name spelling.
+export const committeeMembers: {
+  id: string;
   name: string;
   nameAr: string;
+  role: Record<Locale, string>;
 }[] = [
-  { role: { en: "President", fr: "Président", ar: "الرئيس" }, name: "", nameAr: "" },
-  { role: { en: "Vice-President", fr: "Vice-président", ar: "نائب الرئيس" }, name: "", nameAr: "" },
-  { role: { en: "Secretary General", fr: "Secrétaire général", ar: "الكاتب العام" }, name: "", nameAr: "" },
-  { role: { en: "Deputy Secretary General", fr: "Secrétaire général adjoint", ar: "نائب الكاتب العام" }, name: "", nameAr: "" },
-  { role: { en: "Treasurer", fr: "Trésorier", ar: "أمين المال" }, name: "", nameAr: "" },
-  { role: { en: "Deputy Treasurer", fr: "Trésorier adjoint", ar: "نائب أمين المال" }, name: "", nameAr: "" },
   {
+    id: "faiza-bellaziz",
+    name: "Faiza Bellaziz",
+    nameAr: "فائزة بلعزيز",
     role: {
-      en: "Coordinator of General Affairs and Relations",
-      fr: "Coordinateur des affaires générales et des relations",
-      ar: "المكلف(ة) بالعلاقات العامة",
+      ar: "الرئيسة",
+      fr: "Présidente",
+      en: "President",
     },
-    name: "",
-    nameAr: "",
+  },
+  {
+    id: "meryem-khenfri",
+    name: "Meryem Khanfri",
+    nameAr: "مريم خنفري",
+    role: {
+      ar: "نائبة الرئيسة",
+      fr: "Vice-présidente",
+      en: "Vice President",
+    },
+  },
+  {
+    id: "bouchra-hammouri",
+    name: "Bouchra Hammouri",
+    nameAr: "بشرى هموري",
+    role: {
+      ar: "المكلفة بالإدارة والإعلام",
+      fr: "Responsable de l’administration et de la communication",
+      en: "Head of Administration and Communications",
+    },
+  },
+  {
+    id: "wafae-frikech",
+    name: "Wafae Frikech",
+    nameAr: "وفاء فريكش",
+    role: {
+      ar: "نائبة المكلفة بالإدارة والإعلام",
+      fr: "Responsable adjointe de l’administration et de la communication",
+      en: "Deputy Head of Administration and Communications",
+    },
+  },
+  {
+    id: "hasnae-yaagoubi",
+    name: "Hasnae Yaagoubi",
+    nameAr: "حسناء يعكوبي",
+    role: {
+      ar: "المكلفة بالمالية والتجهيز",
+      fr: "Responsable des finances et de l’équipement",
+      en: "Head of Finance and Equipment",
+    },
+  },
+  {
+    id: "abdellah-el-bekraoui",
+    name: "Abdellah El-Bekraoui",
+    nameAr: "عبد الله البكراوي",
+    role: {
+      ar: "نائب المكلفة بالمالية والتجهيز",
+      fr: "Responsable adjoint des finances et de l’équipement",
+      en: "Deputy Head of Finance and Equipment",
+    },
+  },
+  {
+    id: "mohammed-amine-khattar",
+    name: "Mohammed Amine Khattar",
+    nameAr: "محمد أمين خطار",
+    role: {
+      ar: "المكلف بمرحلة الأشبال والزهرات",
+      fr: "Responsable de la branche des louveteaux et des louvettes",
+      en: "Head of the Cubs and Brownies Section",
+    },
+  },
+  {
+    id: "fatima-zahrae-el-bekraoui",
+    name: "Fatima Zahrae El-Bekraoui",
+    nameAr: "فاطمة الزهراء البكراوي",
+    role: {
+      ar: "المكلفة بمرحلة الكشاف المبتدئ والمرشدات",
+      fr: "Responsable de la branche des éclaireurs débutants et des guides",
+      en: "Head of the Junior Scouts and Guides Section",
+    },
+  },
+  {
+    id: "yassine-bartal",
+    name: "Yassine Bartal",
+    nameAr: "ياسين برطال",
+    role: {
+      ar: "المكلف بمرحلة الكشاف المتقدم والرائدات",
+      fr: "Responsable de la branche des éclaireurs avancés et des guides aînées",
+      en: "Head of the Senior Scouts and Ranger Guides Section",
+    },
+  },
+  {
+    id: "abderrahmane-snoussi",
+    name: "Abderrahmane Snoussi",
+    nameAr: "عبد الرحمن سنوسي",
+    role: {
+      ar: "المكلف بمرحلة الجوالة والدليلات",
+      fr: "Responsable de la branche des routiers et des guides adultes",
+      en: "Head of the Rover Scouts and Senior Guides Section",
+    },
+  },
+  {
+    id: "khadija-belhajouj",
+    name: "Khadija Belhajouj",
+    nameAr: "خديجة بلحاجوج",
+    role: {
+      ar: "المكلفة بالعلاقات العامة",
+      fr: "Responsable des relations publiques",
+      en: "Head of Public Relations",
+    },
   },
 ];
 
@@ -113,8 +201,6 @@ const aboutCopy: Record<Locale, AboutCopy> = {
       statutesDownload: "تحميل القانون الأساسي للجمعية (PDF)",
       statutesRequest: "يمكن طلب نسخة من القانون الأساسي للجمعية عبر البريد الإلكتروني {email}.",
       leadershipTitle: "المكتب المسير",
-      leadershipNote: "ستُعرض هنا أسماء أعضاء المكتب المسير الجديد بعد توليه مهامه.",
-      pendingLabel: "يُعلن عنه لاحقا",
     },
     future: {
       title: "اليوم وآفاقنا",
@@ -180,9 +266,7 @@ const aboutCopy: Record<Locale, AboutCopy> = {
       ],
       statutesDownload: "Download the association's statutes (PDF)",
       statutesRequest: "A copy of the association's statutes can be requested by email at {email}.",
-      leadershipTitle: "Executive bureau",
-      leadershipNote: "The members of the new executive bureau will be listed here once it takes office.",
-      pendingLabel: "To be announced",
+      leadershipTitle: "Executive Committee",
     },
     future: {
       title: "Today and Our Horizons",
@@ -249,8 +333,6 @@ const aboutCopy: Record<Locale, AboutCopy> = {
       statutesDownload: "Télécharger les statuts de l'association (PDF)",
       statutesRequest: "Une copie des statuts de l'association peut être demandée par e-mail à {email}.",
       leadershipTitle: "Bureau exécutif",
-      leadershipNote: "Les membres du nouveau bureau exécutif seront présentés ici dès sa prise de fonction.",
-      pendingLabel: "À annoncer",
     },
     future: {
       title: "Aujourd'hui et nos perspectives",

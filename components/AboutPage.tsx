@@ -7,7 +7,7 @@ import { getPageBreadcrumbs, serializeJsonLd } from "@/lib/seo";
 import { ORGANIZATION_EMAIL, STATUTES_PDF_PATH } from "@/lib/organization";
 import { withBasePath } from "@/lib/site";
 import { getDirection, getJoinUsPath, getLocalePath, getMessages, type Locale } from "@/messages";
-import { aboutByLocale, leadershipRoles } from "@/messages/about";
+import { aboutByLocale, committeeMembers } from "@/messages/about";
 
 // Keep the supplied emphasis as semantic text, including isolated dates and names in RTL.
 function InlineText({ text }: { text: string }) {
@@ -43,22 +43,15 @@ function GovernanceDetails({ locale }: { locale: Locale }) {
         )}
       </p>
 
-      {/* LEADERSHIP block: edit leadershipRoles in messages/about.ts after the new bureau takes office. */}
       <div id="leadership" className="mt-8 rounded-xl border border-[#D8CFBC] bg-[#FBF8F1] px-5 py-5">
         <h3 className="text-xl text-[#264D3B]!">{copy.leadershipTitle}</h3>
-        <p className="mt-2 text-sm text-[#554A40]">{copy.leadershipNote}</p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-          {leadershipRoles.map(({ role, name, nameAr }) => {
-            const displayName = (locale === "ar" && nameAr) || name;
-            return (
-              <div key={role.en} className="rounded-lg border border-[#E3D8C6] bg-[#FFFDFC] px-4 py-3">
-                <dt className="text-sm font-semibold text-[#264D3B]">{role[locale]}</dt>
-                <dd className={displayName ? "mt-1" : "mt-1 text-sm italic text-[#7B756B]"}>
-                  {displayName || copy.pendingLabel}
-                </dd>
-              </div>
-            );
-          })}
+          {committeeMembers.map(({ id, role, name, nameAr }) => (
+            <div key={id} className="min-w-0 rounded-lg border border-[#E3D8C6] bg-[#FFFDFC] px-4 py-3 wrap-break-word sm:last:odd:col-span-2">
+              <dt className="text-sm font-semibold text-[#264D3B]">{role[locale]}</dt>
+              <dd className="mt-1">{locale === "ar" ? nameAr : name}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </>

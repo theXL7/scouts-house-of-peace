@@ -27,7 +27,7 @@ const load = sourceLoader();
 const { activityItems, activityCategories, getProgramCategoryUrl, getActivityStatus } = load("lib/activities.ts");
 const { activityArchiveEntries, activityArchiveYears, getLocalizedActivityArchiveEntry } = load("lib/activity-archive.ts");
 const { getMessages, getLocalePath } = load("messages/index.ts");
-const { aboutByLocale } = load("messages/about.ts");
+const { aboutByLocale, committeeMembers } = load("messages/about.ts");
 const { ORGANIZATION_EMAIL, STATUTES_PDF_PATH } = load("lib/organization.ts");
 const { getPageUrl, getAbsoluteUrl, serializeJsonLd } = load("lib/seo.ts");
 const locales = ["en", "fr", "ar"];
@@ -112,13 +112,19 @@ for (const locale of locales) {
       .map((match) => decode(match[1].replace(/<[^>]+>/g, "")));
     const expected = [copy.name, copy.subtitle, ...copy.intro, copy.contentsLabel, ...copy.history.milestones.flat(),
       ...copy.nameStory.paragraphs, ...copy.approach.paragraphs,
-      // Governance: text, statutes link (or the request-by-email line), leadership note.
+      // Governance: text, then the statutes link (or the request-by-email line).
       ...copy.governance.paragraphs,
       STATUTES_PDF_PATH ? copy.governance.statutesDownload : copy.governance.statutesRequest.replace("{email}", ORGANIZATION_EMAIL),
-      copy.governance.leadershipNote,
       ...copy.future.paragraphs, copy.closing];
     assert.deepEqual(paragraphs, expected.map((paragraph) => paragraph.replace(/\*/g, "")));
     assert.deepEqual(doc.element("h1"), [copy.title]);
+    // Leadership: every committee member appears, in order, with the role and name for this locale.
+    const strip = (html) => decode(html.replace(/<[^>]+>/g, "")).trim();
+    const roles = [...main.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>/g)].map((match) => strip(match[1]));
+    const names = [...main.matchAll(/<dd\b[^>]*>([\s\S]*?)<\/dd>/g)].map((match) => strip(match[1]));
+    assert.deepEqual(roles, Array.from(committeeMembers, (member) => member.role[locale]));
+    assert.deepEqual(names, Array.from(committeeMembers, (member) => (locale === "ar" ? member.nameAr : member.name)));
+    assert.ok(doc.element("h3").includes(copy.governance.leadershipTitle), "Leadership heading");
     for (const language of locales) {
       const path = new URL(getPageUrl("about", language)).pathname;
       assert.ok(doc.tags.some((tag) => tag.tag === "a" && tag.hreflang === language && tag.href === path));
