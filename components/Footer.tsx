@@ -5,7 +5,7 @@ import { withBasePath } from "@/lib/site";
 import type { Messages } from "@/messages/en";
 
 type NavigationItem = Messages["navigation"][number];
-type ContactIconName = "phone" | "mail" | "facebook" | "instagram";
+type ContactIconName = "phone" | "mail" | "address" | "facebook" | "instagram";
 
 const COPYRIGHT_YEAR = 2026;
 const LOGO_SRC = "/logos/scouts-maison-paix-green-logo.png";
@@ -52,6 +52,24 @@ function ContactIcon({ name }: { name: ContactIconName }) {
       >
         <path d="M4 4h16v16H4z" />
         <path d="m22 6-10 7L2 6" />
+      </svg>
+    );
+  }
+
+  if (name === "address") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        className={iconClassName}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+        <circle cx="12" cy="9.5" r="2.5" />
       </svg>
     );
   }
@@ -154,7 +172,18 @@ export default function Footer({
   const descriptionClassName = isRtl
     ? "mt-6 max-w-xl text-[1rem] leading-[2.15] text-[#6F7C70] md:max-w-[30rem]"
     : "mt-6 max-w-xl text-[1rem] leading-[2] text-[#6F7C70] md:max-w-[31rem]";
-  const contactItems = [
+  // The street address appears only once it is set in lib/organization.ts.
+  const addressItems = copy.address
+    ? [{ icon: "address" as const, label: copy.addressLabel, value: copy.address, href: undefined, valueDirection: isRtl ? ("rtl" as const) : ("ltr" as const) }]
+    : [];
+  const contactItems: {
+    icon: ContactIconName;
+    label: string;
+    value: string;
+    href?: string;
+    external?: boolean;
+    valueDirection: "ltr" | "rtl";
+  }[] = [
     {
       icon: "phone" as const,
       label: copy.phoneLabel,
@@ -169,6 +198,7 @@ export default function Footer({
       href: EMAIL_HREF,
       valueDirection: "ltr" as const,
     },
+    ...addressItems,
     {
       icon: "facebook" as const,
       label: copy.facebookPlatform,
@@ -305,17 +335,29 @@ export default function Footer({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={contactLabelClassName}>{item.label}</span>
-                      <a
-                        href={item.href}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noreferrer" : undefined}
-                        dir={item.valueDirection}
-                        className={`mt-0.5 block break-words text-[0.98rem] font-semibold text-[#1F2A24] transition-colors duration-300 hover:text-[#3E6B57] ${
-                          isRtl ? "text-right" : "text-left"
-                        } ${isRtl ? "leading-8" : "leading-7"}`}
-                      >
-                        {item.value}
-                      </a>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target={item.external ? "_blank" : undefined}
+                          rel={item.external ? "noreferrer" : undefined}
+                          dir={item.valueDirection}
+                          className={`mt-0.5 block break-words text-[0.98rem] font-semibold text-[#1F2A24] transition-colors duration-300 hover:text-[#3E6B57] ${
+                            isRtl ? "text-right" : "text-left"
+                          } ${isRtl ? "leading-8" : "leading-7"}`}
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        // Plain text for items without a link, such as the street address.
+                        <span
+                          dir={item.valueDirection}
+                          className={`mt-0.5 block break-words text-[0.98rem] font-semibold text-[#1F2A24] ${
+                            isRtl ? "text-right leading-8" : "text-left leading-7"
+                          }`}
+                        >
+                          {item.value}
+                        </span>
+                      )}
                     </span>
                   </li>
                 ))}

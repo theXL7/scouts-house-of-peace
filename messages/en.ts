@@ -11,7 +11,7 @@ const en = {
     ar: "AR",
   },
   navigation: [
-    { label: "About", href: "#house-of-peace" },
+    { label: "About", href: "/about/" },
     { label: "Programs", href: "#activities" },
     { label: "Impact", href: "#impact" },
     { label: "Contact", href: "#contact" },
@@ -57,7 +57,8 @@ const en = {
       moroccanRedCrescent: "Moroccan Red Crescent",
       anaMawhoob: "Ana Mawhoob",
       arabicCalligraphy: "Arabic Calligraphy",
-      moroccanScoutingLeague: "Moroccan Scouting League",
+      // Filled by getMessages() from lib/organization.ts (one league name everywhere).
+      moroccanScoutingLeague: "",
       nationalFederationMoroccanScouting:
         "National Federation of Moroccan Scouting",
       worldOrganizationScoutMovement:
@@ -621,6 +622,9 @@ const en = {
     contactTitle: "Contact",
     phoneLabel: "Phone / WhatsApp",
     emailLabel: "Email",
+    addressLabel: "Address",
+    // Filled in by getMessages() from lib/organization.ts; hidden while empty.
+    address: "",
     emailHelper: "Write to the association for registration questions.",
     facebookPlatform: "Facebook",
     instagramPlatform: "Instagram",

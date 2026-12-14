@@ -6,7 +6,7 @@ const fr = {
     description: "Page d'accueil des Scouts Maison de La Paix.",
   },
   navigation: [
-    { label: "À propos", href: "#house-of-peace" },
+    { label: "À propos", href: "/about/" },
     { label: "Programmes", href: "#activities" },
     { label: "Impact", href: "#impact" },
     { label: "Contact", href: "#contact" },
@@ -47,7 +47,6 @@ const fr = {
       partnerOrganization: "Organisation partenaire",
       moroccanRedCrescent: "Croissant-Rouge marocain",
       arabicCalligraphy: "Calligraphie arabe",
-      moroccanScoutingLeague: "Ligue du Scoutisme Marocain",
       nationalFederationMoroccanScouting:
         "Fédération nationale du scoutisme marocain",
       worldOrganizationScoutMovement:
@@ -602,6 +601,7 @@ const fr = {
     contactTitle: "Contact",
     phoneLabel: "Téléphone / WhatsApp",
     emailLabel: "E-mail",
+    addressLabel: "Adresse",
     emailHelper: "Écrivez à l’association pour toute question d’inscription.",
     facebookPlatform: "Facebook",
     instagramPlatform: "Instagram",

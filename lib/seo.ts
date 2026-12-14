@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 
 import { getJoinUsPath, getLocalePath, type Locale } from "@/messages";
 import { withBasePath } from "@/lib/site";
+import {
+  ADDRESS_COUNTRY,
+  ADDRESS_LOCALITY,
+  ADDRESS_REGION,
+  FOUNDING_DATE,
+  LEAGUE_NAME,
+  LEGAL_NAME,
+  POSTAL_CODE,
+  STREET_ADDRESS,
+} from "@/lib/organization";
 
-export type SeoPageKey = "home" | "join-us" | "scouting-culture" | "programs";
+export type SeoPageKey = "home" | "about" | "join-us" | "scouting-culture" | "programs";
 
 const DEFAULT_SITE_URL = "https://www.scoutsmaisonpaix.org";
 // Match the existing production redirect, including deployments with the old env value.
@@ -35,6 +45,10 @@ const pageSeoByLocale: Record<
   Record<string, { title: string; description: string }>
 > = {
   en: {
+    about: {
+      title: "About Us | Scouts Maison de la Paix",
+      description: "Discover the Taourirt Scout group's roots in 2011, the founding of Scouts Maison de la Paix in 2017, and its approach to education for peace.",
+    },
     home: {
       title:
         "Scouts Maison de La Paix | Official Association Website | Taourirt, Morocco",
@@ -58,6 +72,10 @@ const pageSeoByLocale: Record<
     },
   },
   fr: {
+    about: {
+      title: "Qui sommes-nous ? | Scouts Maison de la Paix",
+      description: "Découvrez les racines du groupe scout de Taourirt en 2011, la fondation de Scouts Maison de la Paix en 2017 et son approche de l’éducation à la paix.",
+    },
     home: {
       title:
         "Scouts Maison de La Paix | Site officiel de l'association | Taourirt, Maroc",
@@ -76,6 +94,10 @@ const pageSeoByLocale: Record<
     },
   },
   ar: {
+    about: {
+      title: "من نحن | كشافة دار السلام المغربية",
+      description: "تعرّف على جذور المجموعة الكشفية بتاوريرت منذ 2011، وتأسيس جمعية كشافة دار السلام المغربية سنة 2017، ومنهجها في التربية على ثقافة السلام.",
+    },
     home: {
       title:
         "Scouts Maison de La Paix | الموقع الرسمي للجمعية | تاوريرت، المغرب",
@@ -114,6 +136,7 @@ const programsSeoByLocale: Record<Locale, { title: string; description: string }
 };
 
 const keywordsByPage: Record<SeoPageKey, string[]> = {
+  about: ["Scouts Maison de la Paix", "Taourirt", "كشافة دار السلام المغربية"],
   home: [
     "Scouts Maison de La Paix",
     "Scouts Maison de la Paix",
@@ -157,6 +180,7 @@ function normalizeSiteUrl(siteUrl: string) {
 }
 
 function getPagePath(page: SeoPageKey, locale: Locale) {
+  if (page === "about") return getLocalePath(locale, "/about");
   if (page === "home") return getLocalePath(locale);
   if (page === "scouting-culture") return getLocalePath(locale, "/scouting-culture");
   if (page === "programs") return getLocalePath(locale, "/programs");
@@ -234,9 +258,11 @@ export function getOrganizationStructuredData(locale: Locale) {
     "@type": "Organization",
     "@id": getAbsoluteUrl("/#organization"),
     name: SITE_NAME,
+    legalName: LEGAL_NAME.arabic,
     alternateName: [
       "Scouts Maison de la Paix",
       "كشافة دار السلام المغربية",
+      LEGAL_NAME.latin,
     ],
     description: organizationDescriptionByLocale[locale],
     url: getAbsoluteUrl("/"),
@@ -244,11 +270,21 @@ export function getOrganizationStructuredData(locale: Locale) {
     image: getAbsoluteUrl(SITE_LOGO_PATH),
     email: "contact@scoutsmaisonpaix.org",
     telephone: "+212657171003",
+    foundingDate: FOUNDING_DATE,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Taourirt",
-      addressRegion: "Oriental",
-      addressCountry: "MA",
+      // streetAddress is only added once it is filled in lib/organization.ts.
+      ...(STREET_ADDRESS.latin ? { streetAddress: STREET_ADDRESS.latin } : {}),
+      postalCode: POSTAL_CODE,
+      addressLocality: ADDRESS_LOCALITY,
+      addressRegion: ADDRESS_REGION,
+      addressCountry: ADDRESS_COUNTRY,
+    },
+    memberOf: {
+      "@type": "Organization",
+      // Page language first, the other two as alternates.
+      name: LEAGUE_NAME[locale],
+      alternateName: Object.values(LEAGUE_NAME).filter((name) => name !== LEAGUE_NAME[locale]),
     },
     sameAs: [INSTAGRAM_PROFILE_URL, FACEBOOK_PROFILE_URL],
   };

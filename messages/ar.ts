@@ -6,7 +6,7 @@ const ar = {
     description: "الصفحة الرئيسية لكشافة Maison de La Paix.",
   },
   navigation: [
-    { label: "من نحن", href: "#house-of-peace" },
+    { label: "من نحن", href: "/about/" },
     { label: "البرامج", href: "#activities" },
     { label: "الأثر", href: "#impact" },
     { label: "تواصل", href: "#contact" },
@@ -45,7 +45,6 @@ const ar = {
       partnerOrganization: "منظمة شريكة",
       moroccanRedCrescent: "الهلال الأحمر المغربي",
       arabicCalligraphy: "الخط العربي",
-      moroccanScoutingLeague: "الرابطة المغربية للكشفية",
       nationalFederationMoroccanScouting:
         "الفيدرالية الوطنية للكشفية المغربية",
       worldOrganizationScoutMovement:
@@ -588,6 +587,7 @@ const ar = {
     contactTitle: "تواصل",
     phoneLabel: "الهاتف / واتساب",
     emailLabel: "البريد الإلكتروني",
+    addressLabel: "العنوان",
     emailHelper: "راسلوا الجمعية بخصوص أسئلة الانخراط.",
     facebookPlatform: "فيسبوك",
     instagramPlatform: "إنستغرام",

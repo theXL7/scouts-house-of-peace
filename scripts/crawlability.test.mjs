@@ -27,6 +27,8 @@ const load = sourceLoader();
 const { activityItems, activityCategories, getProgramCategoryUrl, getActivityStatus } = load("lib/activities.ts");
 const { activityArchiveEntries, activityArchiveYears, getLocalizedActivityArchiveEntry } = load("lib/activity-archive.ts");
 const { getMessages, getLocalePath } = load("messages/index.ts");
+const { aboutByLocale } = load("messages/about.ts");
+const { ORGANIZATION_EMAIL, STATUTES_PDF_PATH } = load("lib/organization.ts");
 const { getPageUrl, getAbsoluteUrl, serializeJsonLd } = load("lib/seo.ts");
 const locales = ["en", "fr", "ar"];
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -55,7 +57,7 @@ function parse(html) {
 }
 
 const paths = locales.flatMap((locale) => [
-  ...["home", "programs", "join-us", "scouting-culture"].map((page) => ({ locale, page, url: getPageUrl(page, locale) })),
+  ...["home", "about", "programs", "join-us", "scouting-culture"].map((page) => ({ locale, page, url: getPageUrl(page, locale) })),
   ...activityCategories.map((category) => ({ locale, category, page: "category", url: getAbsoluteUrl(getProgramCategoryUrl(category, locale)) })),
   ...activityArchiveYears.map((year) => ({ locale, year, page: "archive", url: getAbsoluteUrl(getLocalePath(locale, `/programs/archive/${year}/`)) })),
 ]);
@@ -102,6 +104,35 @@ for (const [pathname, { response, html, route }] of docs) {
 
 for (const locale of locales) {
   const get = (page) => parse(docs.get(new URL(getPageUrl(page, locale)).pathname).html);
+  test(`${locale}: About renders the complete localized text and links equivalent pages`, () => {
+    const copy = aboutByLocale[locale];
+    const doc = get("about");
+    const main = doc.markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    const paragraphs = [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
+      .map((match) => decode(match[1].replace(/<[^>]+>/g, "")));
+    const expected = [copy.name, copy.subtitle, ...copy.intro, copy.contentsLabel, ...copy.history.milestones.flat(),
+      ...copy.nameStory.paragraphs, ...copy.approach.paragraphs,
+      // Governance: text, statutes link (or the request-by-email line), leadership note.
+      ...copy.governance.paragraphs,
+      STATUTES_PDF_PATH ? copy.governance.statutesDownload : copy.governance.statutesRequest.replace("{email}", ORGANIZATION_EMAIL),
+      copy.governance.leadershipNote,
+      ...copy.future.paragraphs, copy.closing];
+    assert.deepEqual(paragraphs, expected.map((paragraph) => paragraph.replace(/\*/g, "")));
+    assert.deepEqual(doc.element("h1"), [copy.title]);
+    for (const language of locales) {
+      const path = new URL(getPageUrl("about", language)).pathname;
+      assert.ok(doc.tags.some((tag) => tag.tag === "a" && tag.hreflang === language && tag.href === path));
+    }
+    const path = new URL(getPageUrl("about", locale)).pathname;
+    for (const region of ["header", "footer"]) {
+      const regionMarkup = get("home").markup.match(new RegExp(`<${region}\\b[^>]*>([\\s\\S]*?)</${region}>`))[1];
+      assert.ok(parse(regionMarkup).tags.some((tag) => tag.tag === "a" && tag.href === path));
+    }
+    const house = get("home").markup.match(/<section\b[^>]*id="house-of-peace"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const links = [...house.matchAll(/(<a\b[^>]*>)([^<]*)<\/a>/g)];
+    assert.deepEqual(links.map((link) => decode(link[2])), Array.from(getMessages(locale).houseOfPeace.tags));
+    for (const link of links) assert.equal(attrs(link[1]).href, path);
+  });
   test(`${locale}: identity and authoritative impact statistics`, () => {
     const doc = get("home");
     const copy = getMessages(locale);
