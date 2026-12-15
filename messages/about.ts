@@ -25,6 +25,8 @@ type AboutCopy = {
 };
 
 // All locales share this member order and the supplied French/English name spelling.
+// Role titles name the office, not the holder: they stay gender-neutral, e.g.
+// "المكلف(ة)" or "Responsable adjoint(e)", so they remain correct when the bureau changes.
 export const committeeMembers: {
   id: string;
   name: string;
@@ -36,8 +38,8 @@ export const committeeMembers: {
     name: "Faiza Bellaziz",
     nameAr: "فائزة بلعزيز",
     role: {
-      ar: "الرئيسة",
-      fr: "Présidente",
+      ar: "الرئيس(ة)",
+      fr: "Président(e)",
       en: "President",
     },
   },
@@ -46,8 +48,8 @@ export const committeeMembers: {
     name: "Meryem Khanfri",
     nameAr: "مريم خنفري",
     role: {
-      ar: "نائبة الرئيسة",
-      fr: "Vice-présidente",
+      ar: "نائب(ة) الرئيس(ة)",
+      fr: "Vice-président(e)",
       en: "Vice President",
     },
   },
@@ -56,8 +58,8 @@ export const committeeMembers: {
     name: "Bouchra Hammouri",
     nameAr: "بشرى هموري",
     role: {
-      ar: "المكلفة بالإدارة والإعلام",
-      fr: "Responsable de l’administration et de la communication",
+      ar: "المكلف(ة) بالإدارة والإعلام",
+      fr: "Responsable de l'administration et de la communication",
       en: "Head of Administration and Communications",
     },
   },
@@ -66,8 +68,8 @@ export const committeeMembers: {
     name: "Wafae Frikech",
     nameAr: "وفاء فريكش",
     role: {
-      ar: "نائبة المكلفة بالإدارة والإعلام",
-      fr: "Responsable adjointe de l’administration et de la communication",
+      ar: "نائب(ة) المكلف(ة) بالإدارة والإعلام",
+      fr: "Responsable adjoint(e) de l'administration et de la communication",
       en: "Deputy Head of Administration and Communications",
     },
   },
@@ -76,8 +78,8 @@ export const committeeMembers: {
     name: "Hasnae Yaagoubi",
     nameAr: "حسناء يعكوبي",
     role: {
-      ar: "المكلفة بالمالية والتجهيز",
-      fr: "Responsable des finances et de l’équipement",
+      ar: "المكلف(ة) بالمالية والتجهيز",
+      fr: "Responsable des finances et de l'équipement",
       en: "Head of Finance and Equipment",
     },
   },
@@ -86,8 +88,8 @@ export const committeeMembers: {
     name: "Abdellah El-Bekraoui",
     nameAr: "عبد الله البكراوي",
     role: {
-      ar: "نائب المكلفة بالمالية والتجهيز",
-      fr: "Responsable adjoint des finances et de l’équipement",
+      ar: "نائب(ة) المكلف(ة) بالمالية والتجهيز",
+      fr: "Responsable adjoint(e) des finances et de l'équipement",
       en: "Deputy Head of Finance and Equipment",
     },
   },
@@ -96,7 +98,7 @@ export const committeeMembers: {
     name: "Mohammed Amine Khattar",
     nameAr: "محمد أمين خطار",
     role: {
-      ar: "المكلف بمرحلة الأشبال والزهرات",
+      ar: "المكلف(ة) بمرحلة الأشبال والزهرات",
       fr: "Responsable de la branche des louveteaux et des louvettes",
       en: "Head of the Cubs and Brownies Section",
     },
@@ -106,7 +108,7 @@ export const committeeMembers: {
     name: "Fatima Zahrae El-Bekraoui",
     nameAr: "فاطمة الزهراء البكراوي",
     role: {
-      ar: "المكلفة بمرحلة الكشاف المبتدئ والمرشدات",
+      ar: "المكلف(ة) بمرحلة الكشاف المبتدئ والمرشدات",
       fr: "Responsable de la branche des éclaireurs débutants et des guides",
       en: "Head of the Junior Scouts and Guides Section",
     },
@@ -116,7 +118,7 @@ export const committeeMembers: {
     name: "Yassine Bartal",
     nameAr: "ياسين برطال",
     role: {
-      ar: "المكلف بمرحلة الكشاف المتقدم والرائدات",
+      ar: "المكلف(ة) بمرحلة الكشاف المتقدم والرائدات",
       fr: "Responsable de la branche des éclaireurs avancés et des guides aînées",
       en: "Head of the Senior Scouts and Ranger Guides Section",
     },
@@ -126,7 +128,7 @@ export const committeeMembers: {
     name: "Abderrahmane Snoussi",
     nameAr: "عبد الرحمن سنوسي",
     role: {
-      ar: "المكلف بمرحلة الجوالة والدليلات",
+      ar: "المكلف(ة) بمرحلة الجوالة والدليلات",
       fr: "Responsable de la branche des routiers et des guides adultes",
       en: "Head of the Rover Scouts and Senior Guides Section",
     },
@@ -136,7 +138,7 @@ export const committeeMembers: {
     name: "Khadija Belhajouj",
     nameAr: "خديجة بلحاجوج",
     role: {
-      ar: "المكلفة بالعلاقات العامة",
+      ar: "المكلف(ة) بالعلاقات العامة",
       fr: "Responsable des relations publiques",
       en: "Head of Public Relations",
     },
