@@ -228,7 +228,7 @@ const heroAssets = {
   archivePhoto: withBasePath("/media/house-of-peace/house-of-peace-04.webp"),
   associationLogo: withBasePath("/logos/scouts-maison-paix-green-logo.png"),
   leagueLogo: withBasePath(
-    "/logos/partners/ligue-du-scoutisme-marocain.png",
+    "/logos/partners/ligue-nationale-du-scoutisme-marocain.png",
   ),
 } as const;
 

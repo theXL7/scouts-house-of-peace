@@ -1,3 +1,5 @@
+import { getFullAddress, getLeagueName } from "@/lib/organization";
+
 import ar from "./ar";
 import en, { type Messages } from "./en";
 import fr from "./fr";
@@ -63,9 +65,16 @@ export function getMessages(locale: Locale) {
   const messages = mergeMessages(en, localeOverrides[locale]);
   return {
     ...messages,
+    footer: { ...messages.footer, address: getFullAddress(locale) },
+    trustStrip: {
+      ...messages.trustStrip,
+      logos: { ...messages.trustStrip.logos, moroccanScoutingLeague: getLeagueName(locale) },
+    },
     navigation: messages.navigation.map((item) => ({
       ...item,
-      href: item.href === "#activities" ? getLocalePath(locale, "/programs/") : item.href,
+      href: item.href.startsWith("/")
+        ? getLocalePath(locale, item.href)
+        : item.href === "#activities" ? getLocalePath(locale, "/programs/") : item.href,
     })),
   };
 }

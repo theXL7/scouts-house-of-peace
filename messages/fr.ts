@@ -6,7 +6,7 @@ const fr = {
     description: "Page d'accueil des Scouts Maison de La Paix.",
   },
   navigation: [
-    { label: "À propos", href: "#house-of-peace" },
+    { label: "À propos", href: "/about/" },
     { label: "Programmes", href: "#activities" },
     { label: "Impact", href: "#impact" },
     { label: "Contact", href: "#contact" },
@@ -31,27 +31,16 @@ const fr = {
     secondaryCta: "Découvrir notre mission",
   },
   trustStrip: {
-    ariaLabel: "Reconnaissance et confiance",
-    officialTextStart:
-      "Soutenu par des institutions publiques, civiques et éducatives",
-    officialTextEnd:
-      "Présent à la croisée de la jeunesse, de la culture et de la vie locale",
-    networkTextStart:
-      "Relié à des réseaux scouts, de paix et de société civile",
-    networkTextEnd: "Ancré dans le service, le dialogue et l'appartenance",
+    ariaLabel: "Adhésion et partenaires",
+    memberOfTitle: "Membre de",
+    workedWithTitle: "Organisations avec lesquelles nous avons travaillé",
     logos: {
-      ministryEducation: "Ministère de l'Éducation",
-      regionalAcademyOriental: "Académie régionale de l'Oriental",
+      ministryEducation: "Ministère de l'Éducation nationale",
+      regionalAcademyOriental: "AREF de l'Oriental",
       communeTaourirt: "Commune de Taourirt",
       ministryYouthSports: "Ministère de la Jeunesse et des Sports",
-      partnerOrganization: "Organisation partenaire",
       moroccanRedCrescent: "Croissant-Rouge marocain",
       arabicCalligraphy: "Calligraphie arabe",
-      moroccanScoutingLeague: "Ligue du Scoutisme Marocain",
-      nationalFederationMoroccanScouting:
-        "Fédération nationale du scoutisme marocain",
-      worldOrganizationScoutMovement:
-        "Organisation mondiale du mouvement scout",
       may16LivingTogetherPeace: "16 Mai / Vivre ensemble dans la paix",
     },
   },
@@ -259,7 +248,7 @@ const fr = {
       "Ces chiffres reflètent des années d'effort partagé, une présence fidèle et des relations qui continuent à transformer la vie quotidienne par la paix, l'apprentissage et le service.",
     stats: [
       {
-        label: "années de scoutisme centré sur la paix et de présence communautaire",
+        label: "Racines scoutes",
       },
       {
         label: "jeunes et membres de la communauté rejoints ensemble",
@@ -271,8 +260,7 @@ const fr = {
         label: "pays reliés par le dialogue et l'échange",
       },
     ],
-    footnote:
-      "Chaque chiffre renvoie à des personnes, des lieux et des engagements communs qui continuent de grandir avec nous.",
+    footnote: "Racines scoutes depuis 2011 · Association indépendante depuis 2017",
     cta: "Voir les expériences derrière l'impact",
   },
   joinUs: {
@@ -518,9 +506,33 @@ const fr = {
         "Les familles et futurs scouts peuvent l'utiliser pour poser des questions sur le parcours, le dossier, les premières visites ou les détails de l'uniforme.",
       submitLabel: "Envoyer la demande",
       successMessage:
-        "Merci pour votre intérêt. Nous vous contacterons pour expliquer les prochaines étapes.",
+        "Votre messagerie devrait s'ouvrir avec votre demande prête. Appuyez sur Envoyer dans votre messagerie pour la transmettre.",
       recipientEmail: "contact@scoutsmaisonpaix.org",
-      emailSubject: "Demande de pré-inscription - Scouts Maison de La Paix",
+      emailSubject: "Demande d'inscription – {name}",
+      emailGreeting: "Bonjour Scouts Maison de La Paix,",
+      emailIntro:
+        "Je souhaite des informations sur l'inscription. Voici mes coordonnées :",
+      emailSignoff: "Envoyé depuis la page Nous rejoindre de scoutsmaisonpaix.org",
+      // BROUILLON : à remplacer par le texte « Interim privacy notice » de SITE_FIXES.md.
+      privacyTitle: "Confidentialité",
+      privacyNotice:
+        "Les informations que vous nous envoyez servent uniquement à répondre à votre demande et à préparer une inscription. Elles sont reçues par les membres du Bureau national chargés des adhésions et des finances : la présidence et les responsables de l'administration et de la communication, des finances et de l'équipement, et des relations publiques. Elles ne sont communiquées à personne d'autre. Vous pouvez à tout moment demander leur rectification ou leur suppression en écrivant à contact@scoutsmaisonpaix.org. Pour un enfant, la demande doit être faite par un parent ou le tuteur légal.",
+      consentLabel:
+        "J'accepte que l'association utilise ces informations pour répondre à ma demande.",
+      validation: {
+        summary: "Veuillez vérifier les champs signalés.",
+        required: "Ce champ est obligatoire.",
+        email: "Veuillez saisir une adresse e-mail valide, par exemple nom@exemple.com.",
+        phone: "Veuillez saisir un numéro valide, par exemple 0612 345 678 ou +212 612 345 678.",
+        consent: "Veuillez cocher cette case pour que nous puissions vous répondre.",
+      },
+      fallback: {
+        text: "Si votre messagerie ne s'ouvre pas, envoyez-nous les mêmes informations sur WhatsApp.",
+        whatsappLabel: "Envoyer sur WhatsApp",
+        copyEmailLabel: "Copier l'adresse e-mail",
+        copiedLabel: "Adresse e-mail copiée",
+        copyFailedLabel: "Copie impossible. Veuillez sélectionner l'adresse ci-dessus.",
+      },
       fields: {
         fullName: "Nom complet",
         guardianName: "Nom du parent ou tuteur, si nécessaire",
@@ -602,6 +614,7 @@ const fr = {
     contactTitle: "Contact",
     phoneLabel: "Téléphone / WhatsApp",
     emailLabel: "E-mail",
+    addressLabel: "Adresse",
     emailHelper: "Écrivez à l’association pour toute question d’inscription.",
     facebookPlatform: "Facebook",
     instagramPlatform: "Instagram",

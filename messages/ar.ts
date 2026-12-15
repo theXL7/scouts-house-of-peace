@@ -6,7 +6,7 @@ const ar = {
     description: "الصفحة الرئيسية لكشافة Maison de La Paix.",
   },
   navigation: [
-    { label: "من نحن", href: "#house-of-peace" },
+    { label: "من نحن", href: "/about/" },
     { label: "البرامج", href: "#activities" },
     { label: "الأثر", href: "#impact" },
     { label: "تواصل", href: "#contact" },
@@ -32,24 +32,16 @@ const ar = {
     secondaryCta: "اكتشف رسالتنا",
   },
   trustStrip: {
-    ariaLabel: "الاعتراف والثقة",
-    officialTextStart: "بدعم من مؤسسات عمومية ومدنية وتربوية",
-    officialTextEnd: "حضور يجمع بين الشباب والثقافة والحياة المحلية",
-    networkTextStart: "مرتبط بشبكات كشفية وسلام ومجتمع مدني",
-    networkTextEnd: "متجذر في الخدمة والحوار والانتماء",
+    ariaLabel: "العضوية والشركاء",
+    memberOfTitle: "عضو في",
+    workedWithTitle: "منظمات تعاونّا معها",
     logos: {
       ministryEducation: "وزارة التربية الوطنية",
-      regionalAcademyOriental: "الأكاديمية الجهوية للشرق",
+      regionalAcademyOriental: "الأكاديمية الجهوية للتربية والتكوين لجهة الشرق",
       communeTaourirt: "جماعة تاوريرت",
       ministryYouthSports: "وزارة الشباب والرياضة",
-      partnerOrganization: "منظمة شريكة",
       moroccanRedCrescent: "الهلال الأحمر المغربي",
       arabicCalligraphy: "الخط العربي",
-      moroccanScoutingLeague: "الرابطة المغربية للكشفية",
-      nationalFederationMoroccanScouting:
-        "الفيدرالية الوطنية للكشفية المغربية",
-      worldOrganizationScoutMovement:
-        "المنظمة العالمية للحركة الكشفية",
       may16LivingTogetherPeace: "16 ماي / العيش معًا في سلام",
     },
   },
@@ -249,7 +241,7 @@ const ar = {
       "تعكس هذه الأرقام سنوات من الجهد المشترك، والحضور المستمر، والعلاقات التي ما تزال تصوغ الحياة اليومية عبر السلام والتعلّم والخدمة.",
     stats: [
       {
-        label: "سنة من الحضور المجتمعي والكشفية المرتبطة بالسلام",
+        label: "جذور كشفية",
       },
       {
         label: "شخصًا من الشباب وأفراد المجتمع تم الوصول إليهم معًا",
@@ -261,8 +253,7 @@ const ar = {
         label: "دول مرتبطة عبر الحوار والتبادل",
       },
     ],
-    footnote:
-      "كل رقم يعيدنا إلى أشخاص وأماكن والتزامات مشتركة ما تزال تنمو معنا.",
+    footnote: "جذور كشفية منذ 2011 · جمعية مستقلة منذ 2017",
     cta: "شاهد التجارب وراء هذا الأثر",
   },
   joinUs: {
@@ -507,9 +498,33 @@ const ar = {
       note:
         "يمكن للأسر والكشافة المستقبليين استعماله للسؤال عن المسار أو الملف أو الزيارات الأولى أو تفاصيل الزي.",
       submitLabel: "أرسل الطلب",
-      successMessage: "شكراً على اهتمامكم. سنتواصل معكم لتوضيح الخطوات التالية.",
+      successMessage:
+        "يُفترض أن يُفتح تطبيق البريد لديكم وفيه طلبكم جاهز. يرجى الضغط على «إرسال» هناك لإيصاله إلينا.",
       recipientEmail: "contact@scoutsmaisonpaix.org",
-      emailSubject: "طلب استفسار أولي حول الانخراط - Scouts Maison de La Paix",
+      emailSubject: "طلب انخراط – {name}",
+      emailGreeting: "السلام عليكم، كشافة دار السلام المغربية،",
+      emailIntro: "أرغب في الحصول على معلومات حول الانخراط. هذه معلوماتي:",
+      emailSignoff: "أُرسلت من صفحة «انضم إلينا» على scoutsmaisonpaix.org",
+      // مسودة: يُستبدل بنص "Interim privacy notice" من SITE_FIXES.md.
+      privacyTitle: "الخصوصية",
+      privacyNotice:
+        "تُستعمل المعلومات التي ترسلونها فقط للرد على طلبكم وإعداد ملف الانخراط، ويطّلع عليها أعضاء المكتب الوطني المكلفون بالانخراط والمالية: رئاسة الجمعية، والمكلفون بالإدارة والإعلام، وبالمالية والتجهيز، وبالعلاقات العامة، ولا تُسلَّم لأي جهة أخرى. ويمكنكم في أي وقت طلب تصحيحها أو حذفها بمراسلتنا على contact@scoutsmaisonpaix.org. وبالنسبة للأطفال، يجب أن يقدَّم الطلب من طرف أحد الوالدين أو الولي الشرعي.",
+      consentLabel:
+        "أوافق على استعمال الجمعية لهذه المعلومات للرد على طلبي.",
+      validation: {
+        summary: "يرجى مراجعة الحقول المشار إليها.",
+        required: "هذا الحقل إلزامي.",
+        email: "يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.",
+        phone: "يرجى إدخال رقم هاتف صحيح، مثل 0612345678 أو \u200E+212612345678.",
+        consent: "يرجى وضع علامة في هذه الخانة حتى نتمكن من الرد على طلبكم.",
+      },
+      fallback: {
+        text: "إذا لم يُفتح تطبيق البريد، أرسلوا لنا المعلومات نفسها عبر واتساب.",
+        whatsappLabel: "أرسل عبر واتساب",
+        copyEmailLabel: "نسخ البريد الإلكتروني",
+        copiedLabel: "تم نسخ البريد الإلكتروني",
+        copyFailedLabel: "تعذر النسخ. يرجى تحديد العنوان أعلاه.",
+      },
       fields: {
         fullName: "الاسم الكامل",
         guardianName: "اسم الأب أو الأم أو الولي (عند الاقتضاء)",
@@ -588,6 +603,7 @@ const ar = {
     contactTitle: "تواصل",
     phoneLabel: "الهاتف / واتساب",
     emailLabel: "البريد الإلكتروني",
+    addressLabel: "العنوان",
     emailHelper: "راسلوا الجمعية بخصوص أسئلة الانخراط.",
     facebookPlatform: "فيسبوك",
     instagramPlatform: "إنستغرام",

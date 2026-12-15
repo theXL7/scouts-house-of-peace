@@ -310,6 +310,7 @@ export default function Header({
 
           <div
             id={mobileMenuId}
+            inert={!isMenuOpen}
             className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out lg:hidden ${
               isMenuOpen
                 ? "grid-rows-[1fr] opacity-100"

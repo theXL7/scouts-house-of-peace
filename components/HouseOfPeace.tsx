@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
-import type { Locale } from "@/messages";
+import { getLocalePath, type Locale } from "@/messages";
 import type { Messages } from "@/messages/en";
 import { withBasePath } from "@/lib/site";
 
@@ -435,9 +436,9 @@ export default function HouseOfPeace({
                 <ul className={tagsClassName}>
                   {copy.tags.map((tag) => (
                     <li key={tag} className="flex-none">
-                      <span className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-full border border-[#D6C1A0]/75 bg-[#FBF6EB]/92 px-3 py-2 text-[0.76rem] font-medium tracking-[0.01em] text-[#4A5E4A] shadow-[0_8px_20px_rgba(92,78,57,0.06)] sm:px-3.5 sm:text-[0.8rem] md:min-h-12 md:px-5 md:py-3 md:text-[0.94rem] lg:px-6">
+                      <Link href={getLocalePath(locale, "/about/")} className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-full border border-[#D6C1A0]/75 bg-[#FBF6EB]/92 px-3 py-2 text-[0.76rem] font-medium tracking-[0.01em] text-[#4A5E4A] shadow-[0_8px_20px_rgba(92,78,57,0.06)] sm:px-3.5 sm:text-[0.8rem] md:min-h-12 md:px-5 md:py-3 md:text-[0.94rem] lg:px-6">
                         {tag}
-                      </span>
+                      </Link>
                     </li>
                   ))}
                 </ul>

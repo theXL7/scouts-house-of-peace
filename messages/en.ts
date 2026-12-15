@@ -11,7 +11,7 @@ const en = {
     ar: "AR",
   },
   navigation: [
-    { label: "About", href: "#house-of-peace" },
+    { label: "About", href: "/about/" },
     { label: "Programs", href: "#activities" },
     { label: "Impact", href: "#impact" },
     { label: "Contact", href: "#contact" },
@@ -39,29 +39,22 @@ const en = {
     secondaryCta: "Discover Our Mission",
   },
   trustStrip: {
-    ariaLabel: "Recognition and trust",
-    officialTextStart: "Supported by public, civic, and educational institutions",
-    officialTextEnd: "Working across youth, culture, and local community life",
-    networkTextStart:
-      "Connected to scouting, peace, and civil-society networks",
-    networkTextEnd: "Rooted in service, dialogue, and belonging",
+    ariaLabel: "Membership and partners",
+    memberOfTitle: "Member of",
+    workedWithTitle: "Organisations we have worked with",
     logos: {
-      ministryEducation: "Ministry of Education",
-      regionalAcademyOriental: "Regional Academy of Oriental",
+      ministryEducation: "Ministry of National Education",
+      regionalAcademyOriental: "AREF Oriental",
       communeTaourirt: "Commune of Taourirt",
       ministryYouthSports: "Ministry of Youth and Sports",
       anef: "ANEF",
       anouarSalam: "Anouar Salam",
       fncv: "FNCV",
-      partnerOrganization: "Partner Organization",
       moroccanRedCrescent: "Moroccan Red Crescent",
       anaMawhoob: "Ana Mawhoob",
       arabicCalligraphy: "Arabic Calligraphy",
-      moroccanScoutingLeague: "Moroccan Scouting League",
-      nationalFederationMoroccanScouting:
-        "National Federation of Moroccan Scouting",
-      worldOrganizationScoutMovement:
-        "World Organization of the Scout Movement",
+      // Filled by getMessages() from lib/organization.ts (one league name everywhere).
+      moroccanScoutingLeague: "",
       scoutsMusulmansFrance: "Scouts Musulmans de France",
       onsg: "ONSG",
       shm: "SHM",
@@ -272,28 +265,33 @@ const en = {
       "These numbers reflect years of shared effort, steady presence, and relationships that continue to shape everyday life through peace, learning, and service.",
     stats: [
       {
-        value: 16,
-        suffix: "+",
-        label: "years of peace-centered scouting and community presence",
+        // A year, not a count: shown as "2011" (no grouping, no count-up).
+        // Roots: scout group started in Taourirt in July 2011; independent association since 1 July 2017.
+        value: 2011,
+        suffix: "",
+        format: "year",
+        label: "Scouting roots",
       },
       {
         value: 1000,
         suffix: "+",
+        format: "number",
         label: "young people and community members reached together",
       },
       {
         value: 100,
         suffix: "+",
+        format: "number",
         label: "shared camps, activities, and moments of service",
       },
       {
         value: 7,
         suffix: "+",
+        format: "number",
         label: "countries connected through dialogue and exchange",
       },
     ],
-    footnote:
-      "Each figure points back to people, places, and shared commitments still growing with us.",
+    footnote: "Scouting roots since 2011 · Independent association since 2017",
     cta: "See the experiences behind the impact",
   },
   joinUs: {
@@ -539,10 +537,36 @@ const en = {
       note:
         "Families and future scouts may use it to ask about the process, the file, first visits, or uniform details.",
       submitLabel: "Send Request",
+      // Shown after submit: the site cannot confirm delivery, only that the email app was asked to open.
       successMessage:
-        "Thank you for your interest. We will contact you to explain the next steps.",
+        "Your email app should now open with your request ready. Please press Send there to deliver it.",
       recipientEmail: "contact@scoutsmaisonpaix.org",
-      emailSubject: "Pre-registration request - Scouts Maison de La Paix",
+      // "{name}" is replaced with the full name typed in the form.
+      emailSubject: "Registration request – {name}",
+      emailGreeting: "Hello Scouts Maison de La Paix,",
+      emailIntro:
+        "I would like information about registering. Here are my details:",
+      emailSignoff: "Sent from the Join Us page of scoutsmaisonpaix.org",
+      // Interim privacy notice approved by the bureau (SITE_FIXES.md).
+      privacyTitle: "Privacy",
+      privacyNotice:
+        "The information you send is used only to answer your request and prepare a registration. It is received by the members of the National Bureau in charge of membership and finances: the presidency and the officers responsible for administration and communications, finance and equipment, and public relations. It is not shared with anyone else. You can ask us at any time to correct or delete it by writing to contact@scoutsmaisonpaix.org. For children, the request must come from a parent or legal guardian.",
+      consentLabel:
+        "I agree that the association may use this information to answer my request.",
+      validation: {
+        summary: "Please check the highlighted fields.",
+        required: "This field is required.",
+        email: "Please enter a valid email address, for example name@example.com.",
+        phone: "Please enter a valid phone number, for example 0612 345 678 or +212 612 345 678.",
+        consent: "Please tick this box so we can reply to your request.",
+      },
+      fallback: {
+        text: "If your email app doesn't open, send us the same information on WhatsApp.",
+        whatsappLabel: "Send on WhatsApp",
+        copyEmailLabel: "Copy email address",
+        copiedLabel: "Email address copied",
+        copyFailedLabel: "Could not copy. Please select the address above.",
+      },
       fields: {
         fullName: "Full name",
         guardianName: "Parent or guardian name (if applicable)",
@@ -621,6 +645,9 @@ const en = {
     contactTitle: "Contact",
     phoneLabel: "Phone / WhatsApp",
     emailLabel: "Email",
+    addressLabel: "Address",
+    // Filled in by getMessages() from lib/organization.ts; hidden while empty.
+    address: "",
     emailHelper: "Write to the association for registration questions.",
     facebookPlatform: "Facebook",
     instagramPlatform: "Instagram",
